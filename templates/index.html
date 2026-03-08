@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passport Photo Crop Service</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Cropper.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="feather feather-camera">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span>Passport Photo Pro</span>
+            </div>
+            <nav class="app-nav">
+                <a href="#">Home</a>
+                <a href="#">Requirements</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section class="hero-section">
+                <h1>Create Compliant Passport Photos Online</h1>
+                <p>Upload, align, and generate high-quality print-ready matrices in seconds.</p>
+            </section>
+
+            <section class="workspace">
+                <div class="settings-panel">
+                    <div class="form-group">
+                        <label for="country-select">Document Type / Country</label>
+                        <select id="country-select">
+                            <option value="40x60">Egypt (40 x 60 mm)</option>
+                            <option value="50x60" selected>Turkiey Passport/Visa (50 x 60 mm)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col">
+                            <label for="grid-cols">Columns</label>
+                            <input type="number" id="grid-cols" value="3" min="1" max="10">
+                        </div>
+                        <div class="col">
+                            <label for="grid-rows">Rows</label>
+                            <input type="number" id="grid-rows" value="2" min="1" max="10">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bg-removal">Background Removal</label>
+                        <select id="bg-removal">
+                            <option value="original">Keep Original</option>
+                            <option value="white">Remove (White Background)</option>
+                            <option value="transparent">Remove (Transparent Background)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label
+                            style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: #444; font-weight: 500;">
+                            <input type="checkbox" id="wants-cmyk" value="true" style="width: auto; margin: 0;"> Add
+                            High-Quality CMYK JPEG
+                        </label>
+                    </div>
+
+                    <div class="upload-btn-wrapper">
+                        <button class="btn btn-primary" id="btn-upload-proxy">Upload Photo</button>
+                        <input type="file" id="image-upload" accept="image/jpeg, image/png, image/heic" />
+                    </div>
+
+                    <div id="controls-panel" class="hidden">
+                        <button class="btn btn-success" id="btn-process">Generate Print Grid</button>
+                        <button class="btn btn-secondary mt-2" id="btn-reset">Start Over</button>
+                    </div>
+                </div>
+
+                <div class="editor-wrapper">
+                    <div id="upload-placeholder" class="upload-placeholder">
+                        <div class="placeholder-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                        </div>
+                        <p>Drag & Drop your photo here or click upload</p>
+                    </div>
+
+                    <div id="cropper-container" class="hidden">
+                        <div class="image-wrapper">
+                            <img id="image-to-crop" src="" alt="Picture to crop" />
+                            <!-- The Head alignment guide overlay -->
+                            <div class="face-guide-overlay" id="face-guide">
+                                <div class="guide-oval"></div>
+                                <div class="guide-line top" title="Top of head"></div>
+                                <div class="guide-line bottom" title="Chin"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="result-section" class="result-section hidden">
+                <h2>Your Print-Ready Grid</h2>
+                <p>Generated in 300 DPI for standard photo printing.</p>
+                <div class="result-preview">
+                    <img id="result-image" src="" alt="Result grid" />
+                </div>
+                <div class="result-actions"
+                    style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <a id="btn-download" class="btn btn-primary btn-lg" href="#" download="passport_print.png">Download
+                        PNG</a>
+                    <a id="btn-download-cmyk" class="btn btn-secondary btn-lg hidden" href="#"
+                        download="passport_print_cmyk.jpg">Download CMYK JPEG</a>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 Passport Photo Pro. Fast and Secure.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>

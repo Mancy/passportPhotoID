@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+Pillow
+python-multipart
+jinja2
+rembg[cpu]
